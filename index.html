@@ -1,35 +1,201 @@
-<!DOCTYPE html><html lang="ru">
+<!DOCTYPE html>
+<html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
 <title>SEAL SHOOTER 3D</title>
+
 <link rel="stylesheet" href="style.css">
+
+<style>
+#roomPanel {
+    width: min(90%, 360px);
+    margin: 15px auto;
+    padding: 15px;
+    background: rgba(5, 25, 45, 0.95);
+    border: 1px solid #35caff;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+}
+
+#roomPanel h3 {
+    margin: 5px 0 12px;
+    color: #35caff;
+}
+
+.roomButton {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 9px;
+    background: #078acb;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#roomCodeInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 7px 0;
+    border: 1px solid #35caff;
+    border-radius: 8px;
+    background: #102b40;
+    color: white;
+    text-align: center;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+#roomInfo {
+    margin-top: 12px;
+    color: #8ceaff;
+    overflow-wrap: anywhere;
+}
+
+#roomCode {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #fff;
+}
+
+#roomStatus {
+    font-size: 13px;
+    color: #8ceaff;
+    margin-top: 8px;
+}
+</style>
 </head>
-<body><div id="menu">
+
+<body>
+
+<div id="menu">
+
     <div class="logo">SEAL SHOOTER <span>3D</span></div>
-    <p class="subtitle">CITY REMASTER</p><input id="nickname" maxlength="16" placeholder="Введи свой ник">
 
-<button id="play">ИГРАТЬ</button>
+    <p class="subtitle">CITY REMASTER</p>
 
-<div class="version">MOBILE EDITION • 0.2</div>
+    <input
+        id="nickname"
+        maxlength="16"
+        placeholder="Введи свой ник"
+    >
 
-</div><div id="hud">
+    <button id="play">ИГРАТЬ</button>
+
+    <div id="roomPanel">
+
+        <h3>🦭 МУЛЬТИПЛЕЕР</h3>
+
+        <button class="roomButton" id="createRoom">
+            СОЗДАТЬ КОМНАТУ
+        </button>
+
+        <input
+            id="roomCodeInput"
+            maxlength="5"
+            placeholder="КОД КОМНАТЫ"
+        >
+
+        <button class="roomButton" id="joinRoom">
+            ПРИСОЕДИНИТЬСЯ
+        </button>
+
+        <div id="roomInfo">
+            Ты пока не в комнате
+        </div>
+
+        <div id="roomStatus"></div>
+
+    </div>
+
+    <div class="version">MOBILE EDITION • 0.3</div>
+
+</div>
+
+<div id="hud">
+
     <div id="topbar">
         <div id="health">♥ 100</div>
         <div id="ammo">30 / 30</div>
-    </div><div id="crosshair">+</div>
+    </div>
 
-<div id="joystick">
-    <div id="stick"></div>
+    <div id="crosshair">+</div>
+
+    <div id="joystick">
+        <div id="stick"></div>
+    </div>
+
+    <div id="lookHint">ПОВОРОТ КАМЕРЫ</div>
+
+    <button id="shoot">●</button>
+    <button id="jump">↑</button>
+    <button id="reload">↻</button>
+
+    <div id="message"></div>
+
 </div>
 
-<div id="lookHint">ПОВОРОТ КАМЕРЫ</div>
+<script type="module" src="game.js"></script>
 
-<button id="shoot">●</button>
-<button id="jump">↑</button>
-<button id="reload">↻</button>
+<script>
+const createButton = document.getElementById("createRoom");
+const joinButton = document.getElementById("joinRoom");
 
-<div id="message"></div>
+const roomInput = document.getElementById("roomCodeInput");
+const roomInfo = document.getElementById("roomInfo");
+const roomStatus = document.getElementById("roomStatus");
 
-</div><script type="module" src="game.js"></script></body>
+createButton.addEventListener("click", () => {
+    if (!window.sealMultiplayer) {
+        roomStatus.textContent = "Сначала нажми ИГРАТЬ!";
+        return;
+    }
+
+    window.sealMultiplayer.createRoom();
+    roomStatus.textContent = "Создаём комнату...";
+});
+
+joinButton.addEventListener("click", () => {
+    if (!window.sealMultiplayer) {
+        roomStatus.textContent = "Сначала нажми ИГРАТЬ!";
+        return;
+    }
+
+    const code = roomInput.value.trim().toUpperCase();
+
+    if (code.length !== 5) {
+        roomStatus.textContent = "Введи пятизначный код!";
+        return;
+    }
+
+    window.sealMultiplayer.joinRoom(code);
+    roomStatus.textContent = "Подключаемся...";
+});
+
+window.addEventListener("sealRoomCreated", event => {
+    roomInfo.innerHTML =
+        "ТВОЯ КОМНАТА:<br><span id='roomCode'>" +
+        event.detail.code +
+        "</span>";
+
+    roomStatus.textContent = "Отправь код другу!";
+});
+
+window.addEventListener("sealRoomJoined", event => {
+    roomInfo.textContent = "Ты в комнате: " + event.detail.code;
+    roomStatus.textContent = "Успешное подключение!";
+});
+
+window.addEventListener("sealRoomError", event => {
+    roomStatus.textContent = event.detail.message;
+});
+</script>
+
+</body>
 </html>
