@@ -698,3 +698,21 @@ addEventListener('resize', () => {
     camera.updateProjectionMatrix();
     renderer.setSize(innerWidth, innerHeight);
 });
+// Автоматическое закрытие панели мультиплеера через 15 секунд
+let multiplayerMenuTimer;
+
+function startMultiplayerMenuTimer() {
+    const panel = document.getElementById('roomPanel');
+    if (!panel) return;
+
+    clearTimeout(multiplayerMenuTimer);
+
+    multiplayerMenuTimer = setTimeout(() => {
+        panel.style.display = 'none';
+    }, 15000);
+}
+
+// Запуск таймера после начала игры
+document.getElementById('play')?.addEventListener('click', () => {
+    setTimeout(startMultiplayerMenuTimer, 100);
+});
