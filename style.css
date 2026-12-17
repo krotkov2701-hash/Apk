@@ -1,0 +1,120 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  }
+
+body {
+overflow: hidden;
+background: #101923;
+color: white;
+font-family: Arial, sans-serif;
+touch-action: none;
+}
+
+#menu {
+position: fixed;
+inset: 0;
+z-index: 10;
+background: linear-gradient(135deg,#102c48,#087ca8);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 20px;
+}
+
+h1 {
+text-align: center;
+font-size: 30px;
+}
+
+input {
+padding: 15px;
+border-radius: 12px;
+border: none;
+text-align: center;
+font-size: 18px;
+}
+
+button {
+border: none;
+border-radius: 12px;
+background: #00bfff;
+color: white;
+font-weight: bold;
+padding: 14px 22px;
+font-size: 18px;
+}
+
+#hud {
+display: none;
+position: fixed;
+inset: 0;
+pointer-events: none;
+}
+
+#hud button, #joystick {
+pointer-events: auto;
+}
+
+#stats {
+position: absolute;
+top: 15px;
+left: 15px;
+background: #0009;
+padding: 12px;
+border-radius: 10px;
+}
+
+#crosshair {
+position: absolute;
+left: 50%;
+top: 50%;
+transform: translate(-50%,-50%);
+font-size: 30px;
+}
+
+#joystick {
+position: absolute;
+left: 25px;
+bottom: 30px;
+width: 120px;
+height: 120px;
+background: #ffffff33;
+border: 2px solid #fff8;
+border-radius: 50%;
+}
+
+#stick {
+position: absolute;
+width: 48px;
+height: 48px;
+background: #00bfff;
+border-radius: 50%;
+left: 34px;
+top: 34px;
+}
+
+#shoot {
+position: absolute;
+right: 25px;
+bottom: 45px;
+width: 85px;
+height: 85px;
+border-radius: 50%;
+}
+
+#jump {
+position: absolute;
+right: 125px;
+bottom: 45px;
+}
+
+#reload {
+position: absolute;
+right: 30px;
+bottom: 145px;
+}
