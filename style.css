@@ -1,202 +1,332 @@
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  }
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
 
 body {
-overflow: hidden;
-background: #101923;
-font-family: Arial, sans-serif;
-color: white;
-touch-action: none;
+    overflow: hidden;
+    background: #101923;
+    font-family: Arial, sans-serif;
+    color: white;
+    touch-action: none;
 }
 
 canvas {
-position: fixed;
-inset: 0;
-z-index: 0;
-display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
 }
 
 #menu {
-position: fixed;
-inset: 0;
-z-index: 10;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-gap: 20px;
-background: linear-gradient(140deg,#071d35,#087fa9,#102b47);
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(140deg, #071d35, #087fa9, #102b47);
 }
 
 .logo {
-font-size: clamp(30px,8vw,55px);
-font-weight: 1000;
-text-shadow: 0 5px 20px #0008;
-text-align: center;
+    font-size: clamp(30px, 8vw, 55px);
+    font-weight: 1000;
+    text-shadow: 0 5px 20px #0008;
+    text-align: center;
 }
 
 .logo span {
-color: #43d5ff;
+    color: #43d5ff;
 }
 
 .subtitle {
-letter-spacing: 8px;
-color: #8deaff;
-font-weight: bold;
+    letter-spacing: 8px;
+    color: #8deaff;
+    font-weight: bold;
 }
 
 #nickname {
-width: 250px;
-padding: 16px;
-border: 2px solid #42caff;
-border-radius: 12px;
-background: #102b46;
-color: white;
-font-size: 17px;
-text-align: center;
-outline: none;
+    width: 250px;
+    padding: 16px;
+    border: 2px solid #42caff;
+    border-radius: 12px;
+    background: #102b46;
+    color: white;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
 }
 
 button {
-border: 0;
-color: white;
-font-weight: bold;
-cursor: pointer;
-touch-action: none;
+    border: 0;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: none;
 }
 
 #play {
-width: 250px;
-padding: 18px;
-border-radius: 12px;
-background: linear-gradient(90deg,#00a9e8,#0876d1);
-font-size: 21px;
-box-shadow: 0 5px 20px #00aaff55;
+    width: 250px;
+    padding: 18px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #00a9e8, #0876d1);
+    font-size: 21px;
+    box-shadow: 0 5px 20px #00aaff55;
 }
 
 .version {
-margin-top: 20px;
-color: #9ac9df;
-font-size: 12px;
-letter-spacing: 3px;
+    margin-top: 20px;
+    color: #9ac9df;
+    font-size: 12px;
+    letter-spacing: 3px;
 }
 
+/* =========================
+   ПАНЕЛЬ КОМНАТ
+========================= */
+
+#roomPanel {
+    width: min(90%, 360px);
+    margin: 15px auto;
+    padding: 15px;
+    background: rgba(5, 25, 45, 0.95);
+    border: 1px solid #35caff;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+}
+
+#roomPanel h3 {
+    margin: 5px 0 12px;
+    color: #35caff;
+}
+
+.roomButton {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 9px;
+    background: #078acb;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#roomCodeInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 7px 0;
+    border: 1px solid #35caff;
+    border-radius: 8px;
+    background: #102b40;
+    color: white;
+    text-align: center;
+    font-size: 18px;
+    text-transform: uppercase;
+}
+
+#roomInfo {
+    margin-top: 12px;
+    color: #8ceaff;
+    overflow-wrap: anywhere;
+}
+
+#roomCode {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: white;
+}
+
+#roomStatus {
+    font-size: 13px;
+    color: #8ceaff;
+    margin-top: 8px;
+}
+
+/* Панель комнат во время игры */
+
+#hud #roomPanel {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(75%, 260px);
+    margin: 0;
+    padding: 8px;
+    z-index: 5;
+    background: #071d35dd;
+    pointer-events: auto;
+}
+
+#hud #roomPanel h3 {
+    font-size: 13px;
+    margin: 3px 0 6px;
+}
+
+#hud #roomPanel .roomButton {
+    padding: 8px;
+    font-size: 12px;
+}
+
+#hud #roomCodeInput {
+    padding: 8px;
+    font-size: 15px;
+}
+
+/* =========================
+   ИГРОВОЙ ИНТЕРФЕЙС
+========================= */
+
 #hud {
-display: none;
-position: fixed;
-inset: 0;
-z-index: 2;
-pointer-events: none;
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
 }
 
 #topbar {
-position: absolute;
-top: 15px;
-left: 15px;
-right: 15px;
-display: flex;
-justify-content: space-between;
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
 }
 
-#health, #ammo {
-padding: 12px 18px;
-background: #071d35cc;
-border: 1px solid #6bdcff;
-border-radius: 12px;
-font-weight: bold;
-font-size: 17px;
+#health,
+#ammo {
+    padding: 12px 18px;
+    background: #071d35cc;
+    border: 1px solid #6bdcff;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 17px;
 }
 
 #crosshair {
-position: absolute;
-left: 50%;
-top: 50%;
-transform: translate(-50%,-50%);
-font-size: 30px;
-font-weight: bold;
-color: white;
-text-shadow: 0 0 5px black;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 5px black;
 }
 
 #joystick {
-position: absolute;
-left: 24px;
-bottom: 30px;
-width: 135px;
-height: 135px;
-border-radius: 50%;
-background: #142c40aa;
-border: 3px solid #a6eaff99;
-pointer-events: auto;
-touch-action: none;
+    position: absolute;
+    left: 24px;
+    bottom: 30px;
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    background: #142c40aa;
+    border: 3px solid #a6eaff99;
+    pointer-events: auto;
+    touch-action: none;
 }
 
 #stick {
-position: absolute;
-width: 55px;
-height: 55px;
-left: 37px;
-top: 37px;
-border-radius: 50%;
-background: linear-gradient(145deg,#65e1ff,#008bcf);
-box-shadow: 0 0 20px #00bfff88;
-pointer-events: none;
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    left: 37px;
+    top: 37px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #65e1ff, #008bcf);
+    box-shadow: 0 0 20px #00bfff88;
+    pointer-events: none;
 }
 
-#shoot, #jump, #reload {
-position: absolute;
-pointer-events: auto;
-border-radius: 50%;
-background: #087db9dd;
-border: 2px solid #9deaff;
-box-shadow: 0 0 15px #00aaff55;
+#shoot,
+#jump,
+#reload {
+    position: absolute;
+    pointer-events: auto;
+    border-radius: 50%;
+    background: #087db9dd;
+    border: 2px solid #9deaff;
+    box-shadow: 0 0 15px #00aaff55;
 }
 
 #shoot {
-width: 85px;
-height: 85px;
-right: 25px;
-bottom: 42px;
-font-size: 30px;
+    width: 85px;
+    height: 85px;
+    right: 25px;
+    bottom: 42px;
+    font-size: 30px;
 }
 
 #jump {
-width: 58px;
-height: 58px;
-right: 125px;
-bottom: 45px;
-font-size: 28px;
+    width: 58px;
+    height: 58px;
+    right: 125px;
+    bottom: 45px;
+    font-size: 28px;
 }
 
 #reload {
-width: 55px;
-height: 55px;
-right: 32px;
-bottom: 145px;
-font-size: 30px;
+    width: 55px;
+    height: 55px;
+    right: 32px;
+    bottom: 145px;
+    font-size: 30px;
 }
 
 #lookHint {
-position: absolute;
-right: 25px;
-top: 75px;
-font-size: 10px;
-color: #ffffff88;
-pointer-events: none;
+    position: absolute;
+    right: 25px;
+    top: 75px;
+    font-size: 10px;
+    color: #ffffff88;
+    pointer-events: none;
 }
 
 #message {
-position: absolute;
-top: 25%;
-left: 50%;
-transform: translateX(-50%);
-color: #9deaff;
-font-weight: bold;
-font-size: 18px;
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #9deaff;
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* =========================
+   МАЛЕНЬКИЕ ЭКРАНЫ
+========================= */
+
+@media (max-width: 500px) {
+    #hud #roomPanel {
+        top: 65px;
+        width: 220px;
+    }
+
+    #health,
+    #ammo {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    #joystick {
+        width: 120px;
+        height: 120px;
+    }
+
+    #stick {
+        left: 30px;
+        top: 30px;
+    }
 }
