@@ -6,16 +6,30 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body><div id="menu">
-    <h1>🔫 SEAL SHOOTER 3D</h1>
-    <input id="nickname" maxlength="16" placeholder="Твой ник">
-    <button id="play">ИГРАТЬ</button>
-    <p>Mobile FPS Shooter</p>
+    <div class="logo">SEAL SHOOTER <span>3D</span></div>
+    <p class="subtitle">CITY REMASTER</p><input id="nickname" maxlength="16" placeholder="Введи свой ник">
+
+<button id="play">ИГРАТЬ</button>
+
+<div class="version">MOBILE EDITION • 0.2</div>
+
 </div><div id="hud">
-    <div id="stats">❤️ 100 | 🔫 30</div>
-    <div id="crosshair">+</div>
-    <div id="joystick"><div id="stick"></div></div>
-    <button id="shoot">FIRE</button>
-    <button id="jump">↑</button>
-    <button id="reload">↻</button>
+    <div id="topbar">
+        <div id="health">♥ 100</div>
+        <div id="ammo">30 / 30</div>
+    </div><div id="crosshair">+</div>
+
+<div id="joystick">
+    <div id="stick"></div>
+</div>
+
+<div id="lookHint">ПОВОРОТ КАМЕРЫ</div>
+
+<button id="shoot">●</button>
+<button id="jump">↑</button>
+<button id="reload">↻</button>
+
+<div id="message"></div>
+
 </div><script type="module" src="game.js"></script></body>
 </html>
