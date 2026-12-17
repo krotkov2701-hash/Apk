@@ -8,6 +8,7 @@ export function createMultiplayer(THREE, player, nickname) {
     });
 
     const otherPlayers = new Map();
+    let scene = null;
 
     function createAvatar(nick) {
         const group = new THREE.Group();
@@ -28,28 +29,18 @@ export function createMultiplayer(THREE, player, nickname) {
         head.position.y = 1.85;
         group.add(head);
 
-        const label = document.createElement("div");
-        label.textContent = nick;
-        label.style.cssText = `
-            color:white;
-            background:#003b70;
-            padding:4px 8px;
-            border-radius:8px;
-            font-size:13px;
-            white-space:nowrap;
-        `;
-
         const canvas = document.createElement("canvas");
-        canvas.width = 256;
-        canvas.height = 64;
+        canvas.width = 512;
+        canvas.height = 128;
 
         const ctx = canvas.getContext("2d");
         ctx.fillStyle = "white";
-        ctx.font = "bold 28px Arial";
+        ctx.font = "bold 48px Arial";
         ctx.textAlign = "center";
-        ctx.fillText(nick, 128, 42);
+        ctx.fillText(nick || "Player", 256, 85);
 
         const texture = new THREE.CanvasTexture(canvas);
+
         const sprite = new THREE.Sprite(
             new THREE.SpriteMaterial({
                 map: texture,
@@ -59,58 +50,125 @@ export function createMultiplayer(THREE, player, nickname) {
 
         sprite.position.y = 2.8;
         sprite.scale.set(2.5, 0.6, 1);
+
         group.add(sprite);
 
         return group;
     }
 
+    function addPlayer(data) {
+        if (!data || !data.id || data.id === socket.id) return;
+
+        if (otherPlayers.has(data.id)) return;
+
+        const avatar = createAvatar(data.nick || "Player");
+
+        avatar.position.set(
+            data.x || 0,
+            data.y || 0,
+            data.z || 20
+        );
+
+        avatar.rotation.y = data.yaw || 0;
+
+        otherPlayers.set(data.id, avatar);
+
+        if (scene) {
+            scene.add(avatar);
+        }
+    }
+
+    function removePlayer(id) {
+        const avatar = otherPlayers.get(id);
+
+        if (!avatar) return;
+
+        if (scene) {
+            scene.remove(avatar);
+        }
+
+        otherPlayers.delete(id);
+    }
+
+    function updatePlayer(data) {
+        if (!data || !data.id) return;
+
+        const avatar = otherPlayers.get(data.id);
+
+        if (!avatar) return;
+
+        avatar.position.set(
+            data.x || 0,
+            data.y || 0,
+            data.z || 0
+        );
+
+        avatar.rotation.y = data.yaw || 0;
+    }
+
     socket.on("connect", () => {
         console.log("🦭 Подключено к серверу!");
-        socket.emit("join", { nickname });
+
+        socket.emit("join", {
+            nick: nickname
+        });
     });
 
-    socket.on("joined", (data) => {
+    socket.on("connect_error", error => {
+        console.error("Ошибка подключения:", error.message);
+    });
+
+    socket.on("joined", data => {
         console.log("Ты подключился:", data);
-    });
 
-    socket.on("playerJoined", (data) => {
-        if (data.id === socket.id) return;
-
-        if (!otherPlayers.has(data.id)) {
-            const avatar = createAvatar(data.nickname || "Тюлень");
-            otherPlayers.set(data.id, avatar);
-            sceneAdd(avatar);
+        if (data.players) {
+            data.players.forEach(addPlayer);
         }
     });
 
-    socket.on("playerMoved", (data) => {
-        const avatar = otherPlayers.get(data.id);
-        if (!avatar) return;
-
-        avatar.position.set(data.x, data.y, data.z);
-        avatar.rotation.y = data.yaw || 0;
+    socket.on("playerJoined", data => {
+        addPlayer(data);
     });
 
-    socket.on("playerLeft", (data) => {
-        const avatar = otherPlayers.get(data.id);
-        if (!avatar) return;
-
-        sceneRemove(avatar);
-        otherPlayers.delete(data.id);
+    socket.on("playerMoved", data => {
+        updatePlayer(data);
     });
 
-    let scene = null;
+    socket.on("playerLeft", id => {
+        removePlayer(id);
+    });
 
-    function sceneAdd(object) {
-        if (scene) scene.add(object);
-    }
+    socket.on("onlineCount", count => {
+        console.log("Игроков онлайн:", count);
+    });
 
-    function sceneRemove(object) {
-        if (scene) scene.remove(object);
-    }
+    socket.on("roomCreated", data => {
+        console.log("Комната создана:", data.code);
+        console.log("Игроки:", data.players);
+
+        if (data.players) {
+            data.players.forEach(addPlayer);
+        }
+    });
+
+    socket.on("roomJoined", data => {
+        console.log("Ты вошёл в комнату:", data.code);
+
+        if (data.players) {
+            data.players.forEach(addPlayer);
+        }
+    });
+
+    socket.on("roomError", error => {
+        console.error("Ошибка комнаты:", error);
+    });
 
     function setScene(gameScene) {
         scene = gameScene;
+
+        otherPlayers.forEach(avatar => {
+            scene.add(avatar);
+        });
     }
 
     function sendPosition() {
@@ -124,21 +182,13 @@ export function createMultiplayer(THREE, player, nickname) {
         });
     }
 
-    function createRoom(code) {
-        socket.emit("createRoom", { code });
+    function createRoom() {
+        socket.emit("createRoom");
     }
 
     function joinRoom(code) {
-        socket.emit("joinRoom", { code });
+        socket.emit("joinRoom", String(code).trim().toUpperCase());
     }
-
-    socket.on("roomJoined", (data) => {
-        console.log("Комната:", data);
-    });
-
-    socket.on("roomError", (data) => {
-        console.error("Ошибка комнаты:", data);
-    });
 
     return {
         socket,
